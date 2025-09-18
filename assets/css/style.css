@@ -1,0 +1,216 @@
+/*Elimina diferencias entre navegadores*/
+* { box-sizing: border-box;}
+/* Incluye border dentro del ancho y alto */
+html,
+body { margin: 0; padding: 0;}
+/*quita margenes y relleno por defecto */
+img {  max-width: 100%; display: block;}
+/* nunca excede el ancho del contenedor */
+ul {  padding-left: 1.2rem;}
+/*ajusta indentacion de listas */
+/* Diseño */
+/* variables CSS globales: colores, espaciado */
+:root {
+  --bg: #0f172a;
+  /* Color de fondo genarl */
+  --panel: #111827;
+  /*Color de paneles oscuros */
+  --text: #e5e7eb;
+  /*Color de texto principal */
+  --muted: #9ca3af;
+  /*texto secundario (gris tenue) */
+  --primary: #3b82f6;
+  /* Azul principal */
+  --accent: #22d3ee;
+  /*cian */
+  --card: #111827;
+  /* Fondos de tarjetas*/
+  --radius: 16px;
+  /*Bordes redondeados */
+  /* Espaciados estandar */
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+}
+/* Dark modo automatico */
+/* si el usuario tiene su dispositivo en modo  claro se ajusta  los colores */
+@media(prefers-color-scheme:light) {
+  :root {
+    --bg: #ffffff;
+    /* Color de fondo genarl */
+    --panel: #f8faf0;
+    /*Color de paneles oscuros */
+    --text: #0f172a;
+    /*Color de texto principal */
+    --muted: #475569;
+    /*texto secundario (gris tenue) */
+    --card: #ffffff;
+    /* Fondos de tarjetas*/
+  }
+}
+/*----------- Base Tipografia -----------*/
+body {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, 'Arial', sans-serif;
+  background: radial-gradient(1000px 600px at 10% 0%, rgba(248, 1, 1, 0.15), transparent),
+  radial-gradient(1000px 600px at 90% 0%, rgba(111, 0, 255, 0.15), transparent),
+   var(--bg);
+  color: var(--text);
+  line-height: 1.6;/* Altura de linea para legibilidad*/
+}
+.container{
+  width: min(1100px,92%);
+  margin: 0 auto;
+}
+.site-header{
+  padding: var(--space-4) 0 var(--space-3);/*Espaciodo arriba y abajo*/
+}
+.header-content h1{
+  margin: 0 0 .25rem 0;/*Quitar márgenes extras*/
+  font-size: clamp(1.6rem,2,5vw,2.2rem);/*El tamaño se adapta a la pantalla*/
+  font-weight: 800;/*Texto Grueso*/
+}
+.tagline{
+  color: var(--muted);
+  margin: 0 0 var(--space-2);
+}
+.nav{
+  display: flex;
+  gap: var(--space-2);/*espacio entre items*/
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;/*Permite que los items bajen de linea*/
+}
+.nav a{
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid rgb(2, 203, 218);
+  padding: .45rem .7rem;
+  border-radius: 999px;
+}
+.nav a:hover{
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.layout{
+  display: grid;
+  grid-template-columns: 1fr;/*Una sola columna(móvil)*/
+  gap: var(--space-3);
+  align-items: start;
+  padding-bottom: var(--space-4);
+}
+.sidebar{
+  background: linear-gradient(180deg,rgba(36, 48, 155, 0.6),rgb(5, 5, 5));
+  border: 1px solid rgba(17,24,39,.3);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  position: relative;
+}
+.avatar{
+  margin: 0 0 var(--space-3);
+  text-align: center;
+}
+.avatar img{
+  border-radius: 50%;/*hace la foto circular*/
+  border: 3px solid rgba(29,106,230,0.15);
+  margin-inline: auto;/*Centra horizontalmente*/
+}
+.avatar figcaption{
+  color: var(--muted);
+  font-size: .9rem;
+  margin-top: .5rem;
+}
+/*Secciones dentro del side bar*/
+.sidebar section + section{
+  margin-top: var(--space-3);/*Espacio entre secciones*/
+}
+.sidebar h3{
+  margin: 0 0 .5rem;
+  font-size: 1.05rem;
+  letter-spacing: 2,px;
+  color: var(--accent);
+}
+.skills{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: .5rem;
+}
+.skill{
+  background: rgb(255, 255, 255);
+  border: 1px solid rgb(43, 8, 243);
+  border-radius: 10px;
+  padding: .4rem .6rem;
+  position: relative;
+}
+/*Barra de progreso*/
+.skill::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: var(--level,50%);
+  background: linear-gradient(90deg, rgba(0, 255, 234, 0.6),rgba(192, 88, 88, 0.6));
+  border-radius: 10px;
+  z-index: -1;
+  transform: translateZ(0);
+}
+.content{
+  display: grid;
+  gap: var(--space-3);
+}
+.content h2{
+  margin: 0 0 .25rem;
+  font-size: clamp(1.2rem, 2vw, 1.6);
+  color: var(--accent);
+}
+.content p, .container li{
+  color: var(--text);
+}
+.meta{color: var(--muted);
+ margin: .2rem 0 .6rem;
+} /*Texto auxiliar (fechas,lugares)*/
+.job, .project{
+  background: var(--card);
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+}
+.job header h3{
+  margin: 0;
+  font-size: 1.05rem;
+}
+.site-footer{
+  border-top: 1px solid rgba(0, 0, 0, 0.3);
+  padding: var(--space-3) 0 var(--space-4);
+  color: var(--muted);
+  text-align: center;
+}
+
+
+@media(min-width:768px){
+  .layout{
+     grid-template-columns: 288px 1fr;
+    gap:var(--space-4);
+  }
+  .site-header{
+    padding: calc(var(--space-4)+ .5rem) 0 var(--space-3);
+  }
+  .header-content{
+    display: grid;
+    gap: .5rem;
+    align-items: center;
+  }
+.tagline {font-size: 1.05rem;}
+.nav{gap: .6rem;}
+
+}
+
+
+@media(min-width:1024px){
+  .header-content{grid-template-columns: 1fr auto;}
+  .nav a{padding: .5rem .9rem;}
+  .content{gap: var(--space-4);}
+  
+}

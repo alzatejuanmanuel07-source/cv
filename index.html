@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es"><!--cambio de Idioma-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Juan Manuel</title>
+    <link href="
+https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap
+" 
+rel="stylesheet">
+ <link rel="stylesheet" href="assets/css/style.css" />
+ <meta name="description" content="Hoja de vida online de Tu Nombre: perfil, experiencia, 
+proyectos y contacto." /> 
+</head>
+<body>
+    <!--Encabezado principal de la pagina-->
+    <header class="site-header"role="banner">
+        <div class="container header-content">
+            <h1>Juan Manuel Alzate Londoño</h1>
+            <p class="tagline">Desarrollador Frontend</p>
+            <!--Menu de navegacion principal-->
+            <nav >
+                <ul class="nav">
+                    <li><a href="#perfil">Perfil</a></li>
+                    <li><a href="#experiencia">Experiencia</a></li>
+                    <li><a href="#educacion">Educacion</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#contactos">Contactos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!--Contenido principal de la página-->
+     <main class="container layout">
+        <!--Barra lateral (información complementaria)-->
+        <aside class="sidebar">
+            <h2 class="sr-only">Resumen lateral</h2>
+            <!--Foto de perfil con pie de imagen-->
+             <figure class="avatar">
+                <img src="assets/img/Imagencv.jpg" alt="Foto de Juan Manuel Alzate Londoño" width="200" height="200">
+                <figcaption>Foto de Juan Manuel Alzate Londoño</figcaption>
+             </figure>
+             <!--Informacion de contacto-->
+             <section>
+                <h3 id="contactos">Contacto</h3>
+                <address>
+                    <p><a href="mailto:alzatejuanmanuel07@gmail.com">alzatejuanmanuel07@gmail.com</a></p>
+                    <p><a href="tel:+573148353278"></a>+573148353278</p>
+                    <p>Manizales, Colombia</p>
+                    <p><a href="http://linkedin.com/in/usuario">Linkedin</a></p>
+                    <p><a href="http://github.com/alzatejuanmanuel07-source"></a>Github</p>
+
+                </address>
+             </section>
+             <!--Seccion de habilidades-->
+             <section>
+                <h3 id="habilidades">Habilidades</h3>
+                <ul class="skills">
+                    <li class="skill" style="--level:90%">HTML</li>
+                    <li class="skill" style="--level:80%">CSS</li>
+                    <li class="skill" style="--level:90%">JAVASCRIPT</li>
+                    <li class="skill" style="--level:60%">FIGMA</li>
+                </ul>
+             </section>
+             <!--Seccion de idiomas-->
+             <section>
+                <h3 id="idiomas">Idiomas</h3>
+                <ul>
+                    <li>Español - nativo</li>
+                    <li>Ingles - B2</li>
+                </ul>
+             </section>
+        </aside>
+        <!--Seccion de contenido principal-->
+        <section class="content">
+        <section id="perfil">
+            <h2 id="perfil-title"></h2>
+            <p>Soy desarrollador frontend con enfoque en accesibilidad y rendimiento. </p>
+
+        </section>
+        <!--Experiencia laboral-->
+        <section id="experiencia ">
+            <h2 id="exp title">Experiencia</h2>
+            <!--Trabajo 1-->
+            <article class="job">
+                <header>
+                    <h3>Frontend Dev -- Empresa x</h3>
+                    <p class="meta">Ene 2023 - Actualidad . Bogota</p>   
+                </header>
+                <ul>
+                    <li>Implemente componentes accesibles con HTML semantico y CSS</li>
+                    <li>Optimice tiempos de carga (LCP-20%)</li>
+                    <li>Colabore con diseño en patrones UI reusables.</li>
+                </ul>
+            </article>
+            <!--Trabajo 2-->
+            <article class="job">
+                <header>
+                    <h3>Practicante - Agencia X</h3>
+                    <p class="meta">Jun 2022 - Dic 2022 . Remoto</p>
+                </header>
+                <ul>
+                    <li>Maquetacion mobile - first de landing pages</li>
+                    <li>Integracion de animaciones suaves con CSS</li>
+                </ul>
+            </article>
+        </section>
+        <!--Educacion-->
+        <section id="educacion">
+            <h2 id="edu-title">Educacion</h2>
+            <ul>
+                <li>Tecnologo en Analisis y Desarrolo de Software - SENA (2021-2023)</li>
+                <li>Cursos: Accesibilidad Web, Responsive Design</li>
+            </ul>
+        </section>
+        <!--Proyectos-->
+        <section id="proyectos">
+            <h2>Proyectos</h2>
+            <article class="project">
+                <h3>Portafolio  Personal </h3>
+                <p>Landing responsive con grid y dark mode.</p>
+                <p><a href="#">Ver Demo</a></p>
+            </article>
+
+        </section>
+</section>
+     </main>
+     <!--Pie de pagina-->
+     <footer class="side-footer">
+        <div class="container">
+            <small>©️<samp id="year">Juan Alzate. Todos los derechos reservados.</samp></small>
+        </div>
+     </footer>
+
+</body>
+</html>
